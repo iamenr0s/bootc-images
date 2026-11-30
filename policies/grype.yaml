@@ -9,14 +9,14 @@ ignore:
   # skips language packages inside OS-package files for the same reason. The
   # RPM itself is still scanned (and gated) as an OS package.
   - package: { type: go-module, location: "/usr/**" }
-    reason: "Go module inside an RPM-owned binary; fix only via a distro rebuild. Review 2026-10-25."
+    reason: "Go module inside an RPM-owned binary; fix only via a distro rebuild. Re-verified 2026-11-30. Review 2026-12-14."
 
   # Kernel found by grype's binary cataloger (vmlinuz), matched against NVD CPE
   # ranges instead of distro advisories. The kernel RPM (kernel-core) is still
   # scanned and gated as an OS package; the binary match is a noisy duplicate
   # (e.g. CVE-2020-27815, fixed in 5.10.4, flagged on Fedora 44's 7.2.7 kernel).
   - package: { type: linux-kernel, location: "/usr/lib/modules/**" }
-    reason: "vmlinuz binary match via NVD CPE; kernel RPM is gated via distro advisories. Review 2026-10-25."
+    reason: "vmlinuz binary match via NVD CPE; kernel RPM is gated via distro advisories. Re-verified 2026-11-30. Review 2026-12-14."
 
   # CentOS Stream 10: grype's fix data uses RHEL's point-release scheme (el10_N),
   # which Stream packages never carry. Verified 2026-09-25: `dnf check-update`
@@ -24,154 +24,154 @@ ignore:
   # already the newest published. Same class as docker-hardened-images' policy.
   - vulnerability: CVE-2026-44432
     package: { name: python3-urllib3 }
-    reason: "CentOS Stream 10 el10_N mismatch: 1.26.19-4.el10 is newest on mirror (grype wants 0:1.26.19-4.el10_2). Review 2026-10-25."
+    reason: "CentOS Stream 10 el10_N mismatch: 1.26.19-4.el10 is newest on mirror (grype wants 0:1.26.19-4.el10_2). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-63382
     package: { name: libevent }
-    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Review 2026-10-25."
+    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-63385
     package: { name: libevent }
-    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Review 2026-10-25."
+    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-63384
     package: { name: libevent }
-    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Review 2026-10-25."
+    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-63383
     package: { name: libevent }
-    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Review 2026-10-25."
+    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-63387
     package: { name: libevent }
-    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Review 2026-10-25."
+    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-11822
     package: { name: sqlite-libs }
-    reason: "CentOS Stream 10 el10_N mismatch: 3.46.1-6.el10 is newest on mirror (grype wants 0:3.46.1-6.el10_2). Review 2026-10-25."
+    reason: "CentOS Stream 10 el10_N mismatch: 3.46.1-6.el10 is newest on mirror (grype wants 0:3.46.1-6.el10_2). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-63388
     package: { name: libevent }
-    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Review 2026-10-25."
+    reason: "CentOS Stream 10 el10_N mismatch: 2.1.13-1.el10 is newest on mirror (grype wants 0:2.1.13-1.el10_2). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-11824
     package: { name: sqlite-libs }
-    reason: "CentOS Stream 10 el10_N mismatch: 3.46.1-6.el10 is newest on mirror (grype wants 0:3.46.1-6.el10_2). Review 2026-10-25."
+    reason: "CentOS Stream 10 el10_N mismatch: 3.46.1-6.el10 is newest on mirror (grype wants 0:3.46.1-6.el10_2). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-4878
     package: { name: libcap }
-    reason: "CentOS Stream 10 el10_N mismatch: 2.69-7.el10 is newest on mirror (grype wants 0:2.69-7.el10_2.1). Review 2026-10-25."
+    reason: "CentOS Stream 10 el10_N mismatch: 2.69-7.el10 is newest on mirror (grype wants 0:2.69-7.el10_2.1). Re-verified 2026-11-30. Review 2026-12-14."
 
   # CentOS Stream 10 (verified from CI run 38399681123, 2026-10-13; mirrors were
   # unreachable locally for repoquery): kernel fix 211.65.1 and pcre2 10.44-1.5.el10_2
   # (el10_N scheme) are not published on Stream. Pinned to the installed versions.
   - vulnerability: CVE-2026-103111
     package: { name: pcre2 }
-    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Review 2026-10-23."
+    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-103111
     package: { name: pcre2-syntax }
-    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Review 2026-10-23."
+    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-86145
     package: { name: pcre2 }
-    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Review 2026-10-23."
+    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-86145
     package: { name: pcre2-syntax }
-    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Review 2026-10-23."
+    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-89161
     package: { name: pcre2 }
-    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Review 2026-10-23."
+    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-89161
     package: { name: pcre2-syntax }
-    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Review 2026-10-23."
+    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is el10, grype wants 0:10.44-1.5.el10_2 (CI 2026-10-13). Re-verified 2026-11-30. Review 2026-12-14."
 
   # CI run 40866416478, 2026-10-29.
   - vulnerability: CVE-2026-114406
     package: { name: ca-certificates }
-    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is 2026.2.90_v9.0.316-100.0.el10, grype wants 0:2026.2.92_v9.0.319-100.3.el10_2 (CI 2026-10-29). Review 2026-11-08."
+    reason: "CentOS Stream 10 el10_N mismatch: newest on mirror is 2026.2.90_v9.0.316-100.0.el10, grype wants 0:2026.2.92_v9.0.319-100.3.el10_2 (CI 2026-10-29). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: GHSA-3jp2-3mrg-2vxc
     package: { name: oauthlib, version: "3.3.1", type: python }
-    reason: "fedora 44: oauthlib 4.0.0 not in the distro repo (installed python3-oauthlib 3.3.1-1.fc44; CI 2026-10-29). Review 2026-11-08."
+    reason: "fedora 44: oauthlib 4.0.0 not in the distro repo (installed python3-oauthlib 3.3.1-1.fc44; CI 2026-10-29). Re-verified 2026-11-30. Review 2026-12-14."
 
   # Build runs since 2026-10-31 (GHSA published 2026-10-30). Fedora: mdapi + Bodhi
   # show no oauthlib 4.0.0 for f43/f44, verified 2026-11-03. Pinned per release.
   - vulnerability: GHSA-7984-qgvg-3j9c
     package: { name: oauthlib, version: "3.3.1", type: python }
-    reason: "fedora 44: oauthlib 4.0.0 not in the distro repo (newest 3.3.1-1.fc44, verified 2026-11-03). Review 2026-11-13."
+    reason: "fedora 44: oauthlib 4.0.0 not in the distro repo (newest 3.3.1-1.fc44, verified 2026-11-03). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: GHSA-7984-qgvg-3j9c
     package: { name: oauthlib, version: "3.2.2", type: python }
-    reason: "fedora 43: oauthlib 4.0.0 not in the distro repo (newest 3.2.2-10.fc43, verified 2026-11-03). Review 2026-11-13."
+    reason: "fedora 43: oauthlib 4.0.0 not in the distro repo (newest 3.2.2-10.fc43, verified 2026-11-03). Re-verified 2026-11-30. Review 2026-12-14."
 
   # Rescan 2026-11-03: not yet hit by a build. Pinned so AlmaLinux/Rocky, which do
   # receive the el10_2.2 fix, are never masked.
   - vulnerability: CVE-2026-97687
     package: { name: python3-urllib3, version: "1.26.19-4.el10" }
-    reason: "CentOS Stream 10 el10_N mismatch: 1.26.19-4.el10 is newest on mirror, RHEL fix is 0:1.26.19-4.el10_2.2 (verified 2026-11-03). Review 2026-11-13."
+    reason: "CentOS Stream 10 el10_N mismatch: 1.26.19-4.el10 is newest on mirror, RHEL fix is 0:1.26.19-4.el10_2.2 (verified 2026-11-03). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-97689
     package: { name: python3-urllib3, version: "1.26.19-4.el10" }
-    reason: "CentOS Stream 10 el10_N mismatch: 1.26.19-4.el10 is newest on mirror, RHEL fix is 0:1.26.19-4.el10_2.2 (verified 2026-11-03). Review 2026-11-13."
+    reason: "CentOS Stream 10 el10_N mismatch: 1.26.19-4.el10 is newest on mirror, RHEL fix is 0:1.26.19-4.el10_2.2 (verified 2026-11-03). Re-verified 2026-11-30. Review 2026-12-14."
 
   # Rescan 2026-11-15: RHEL el10_3 fixes (kernel, krb5, glibc, ...) not yet published on the
-  # AlmaLinux/Rocky/CentOS mirrors (verified 2026-11-15). Review 2026-11-29.
+  # AlmaLinux/Rocky/CentOS mirrors (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14.
   - vulnerability: CVE-2026-107364
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-112315
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-112316
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-112317
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-112318
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-112319
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-112320
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-112321
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-112322
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-112323
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-118380
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-118669
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-119079
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-19685
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-33818
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-53615
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-56853
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-56858
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-56860
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-56862
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-71199
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-71200
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
   - vulnerability: CVE-2026-84042
     package: { type: rpm }
-    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Review 2026-11-29."
+    reason: "EL10 el10_3 fix not yet on distro mirror (verified 2026-11-15). Re-verified 2026-11-30. Review 2026-12-14."
 
   # Build 2026-11-23: CentOS Stream 10 High findings whose RHEL fix is el10_3. `dnf repoquery`
   # against live Stream 10 repos shows the installed builds are newest (verified 2026-11-23).
