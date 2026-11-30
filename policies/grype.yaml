@@ -698,3 +698,12 @@ ignore:
   - vulnerability: CVE-2026-97031
     package: { name: skopeo }
     reason: "CentOS Stream 10 el10_N mismatch: 1.24.0-3.el10 is newest on mirror (grype wants 3:1.24.1-1.el10_3). Review 2026-12-07."
+
+  # Build 2026-11-29: CentOS Stream 10 High finding whose RHEL fix is el10_3. `dnf repoquery`
+  # against live Stream 10 repos shows 9.9p1-34.el10 is newest (verified 2026-11-30).
+  - vulnerability: CVE-2026-106583
+    package: { name: openssh }
+    reason: "CentOS Stream 10 el10_N mismatch: 9.9p1-34.el10 is newest on mirror (grype wants 0:9.9p1-34.el10_3). Review 2026-12-14."
+  - vulnerability: CVE-2026-106583
+    package: { name: openssh-server }
+    reason: "CentOS Stream 10 el10_N mismatch: 9.9p1-34.el10 is newest on mirror (grype wants 0:9.9p1-34.el10_3). Review 2026-12-14."
