@@ -1,0 +1,77 @@
+name: grype-ignore-audit
+# On-demand: scan every published image WITHOUT policies/grype.yaml ignores and
+# report which ignore rules still match a finding (live) and which can be
+# deleted (dead). Results land in the run summary; nothing is changed or gated.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # same source of truth as build.yml: one entry per images/<distro>/<version>/env
+  matrix:
+    runs-on: ubuntu-24.04
+    outputs:
+      images: ${{ steps.list.outputs.images }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: list
+        run: |
+          images="$(find images -mindepth 3 -maxdepth 3 -name env | sort \
+            | jq -Rnc '[inputs | split("/") | {distro: .[1], version: .[2]}]')"
+          echo "images=${images}" >> "${GITHUB_OUTPUT}"
+
+  scan:
+    needs: matrix
+    name: scan (${{ matrix.image.distro }} ${{ matrix.image.version }}, ${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ${{ fromJSON(needs.matrix.outputs.images) }}
+        arch: [amd64, arm64]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NAME: ${{ matrix.image.distro }}-${{ matrix.image.version }}-${{ matrix.arch }}
+      ARCH: ${{ matrix.arch }}
+      REF: quay.io/${{ vars.QUAY_ORG || github.repository_owner }}/${{ matrix.image.distro }}-hardened-bootc:${{ matrix.image.version }}-${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install scanners
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sudo --preserve-env=GH_TOKEN scripts/install-scanners.sh
+
+      # Same policy as the gate (only-fixed etc.) minus the ignores and the fail threshold.
+      - name: Scan published image without ignores
+        run: |
+          yq 'del(.ignore) | del(.["fail-on-severity"])' policies/grype.yaml > "${RUNNER_TEMP}/grype-noignore.yaml"
+          mkdir -p reports
+          grype "registry:${REF}" --platform "linux/${ARCH}" \
+            --config "${RUNNER_TEMP}/grype-noignore.yaml" -o json > "reports/${NAME}.json"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-${{ env.NAME }}
+          path: reports/
+
+  audit:
+    needs: scan
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: report-*
+          path: reports/
+          merge-multiple: true
+
+      - name: Match ignore rules against findings
+        run: |
+          scripts/grype-ignore-audit.py --self-test
+          yq -o=json '.ignore' policies/grype.yaml > "${RUNNER_TEMP}/rules.json"
+          scripts/grype-ignore-audit.py "${RUNNER_TEMP}/rules.json" reports/*.json | tee -a "${GITHUB_STEP_SUMMARY}"
