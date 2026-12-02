@@ -11,6 +11,20 @@ ignore:
   - package: { type: go-module, location: "/usr/**" }
     reason: "Go module inside an RPM-owned binary; fix only via a distro rebuild. Re-verified 2026-11-30. Review 2026-12-14."
 
+  # Rocky Linux 10: RHEL shipped kernel 6.12.0-264.22.1.el10_3 (14 CVEs, incl. Critical
+  # CVE-2026-99362) but Rocky's mirror still tops out at 264.21.1 (dnf repoquery,
+  # 2026-12-02; build 46931644404). The published image already carries this kernel,
+  # so the ignore adds no exposure. Pinned to the exact version: dies as soon as Rocky
+  # ships the fix. Short-lived: delete or re-verify by 2026-12-09.
+  - package: { name: kernel, version: 6.12.0-264.21.1.el10_3 }
+    reason: "Rocky 10: fix 264.22.1 not yet on Rocky mirror (verified 2026-12-02). Review 2026-12-09."
+  - package: { name: kernel-core, version: 6.12.0-264.21.1.el10_3 }
+    reason: "Rocky 10: fix 264.22.1 not yet on Rocky mirror (verified 2026-12-02). Review 2026-12-09."
+  - package: { name: kernel-modules, version: 6.12.0-264.21.1.el10_3 }
+    reason: "Rocky 10: fix 264.22.1 not yet on Rocky mirror (verified 2026-12-02). Review 2026-12-09."
+  - package: { name: kernel-modules-core, version: 6.12.0-264.21.1.el10_3 }
+    reason: "Rocky 10: fix 264.22.1 not yet on Rocky mirror (verified 2026-12-02). Review 2026-12-09."
+
   # Kernel found by grype's binary cataloger (vmlinuz), matched against NVD CPE
   # ranges instead of distro advisories. The kernel RPM (kernel-core) is still
   # scanned and gated as an OS package; the binary match is a noisy duplicate

@@ -88,6 +88,15 @@ jobs:
             sudo podman push "${LOCAL}" "docker://${repo}:${VERSION}-${ARCH}"
           done
 
+  # The required status check on main: matrix job names change whenever a distro
+  # is added, so branch protection pins this one stable name instead.
+  build-result:
+    needs: [matrix, build]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.matrix.result }}" = success && test "${{ needs.build.result }}" = success
+
   manifest:
     needs: [matrix, build]
     # Per-distro: one distro's failed build must not block publishing the others.
