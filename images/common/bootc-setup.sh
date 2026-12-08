@@ -32,6 +32,8 @@ fi
 bootloader=(grub2-efi-aa64 efibootmgr shim)
 [ "${arch}" = x86_64 ] && bootloader=(grub2 grub2-efi-x64 efibootmgr shim microcode_ctl)
 
+# Base image may ship a stale/corrupt metadata cache (seen: fedora 44 arm64 zchunk checksum error).
+dnf clean all
 dnf -y install --setopt=install_weak_deps=False \
   kernel dracut systemd systemd-pam dbus \
   bootc bootupd ostree nss-altfiles \
