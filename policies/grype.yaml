@@ -224,3 +224,9 @@ ignore:
   - vulnerability: CVE-2026-106583
     package: { name: openssh-server }
     reason: "CentOS Stream 10 el10_N mismatch: 9.9p1-34.el10 is newest on mirror (grype wants 0:9.9p1-34.el10_3). Review 2026-12-21."
+  - vulnerability: CVE-2026-124851
+    package: { name: zstd }
+    reason: "CentOS Stream 10 el10_N mismatch: 1.5.5-9.el10 is newest on mirror (grype wants 0:1.5.5-9.el10_3.1). Review 2026-12-22."
+  - vulnerability: CVE-2026-124851
+    package: { name: libzstd }
+    reason: "CentOS Stream 10 el10_N mismatch: 1.5.5-9.el10 is newest on mirror (grype wants 0:1.5.5-9.el10_3.1). Review 2026-12-22."
