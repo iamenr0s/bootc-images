@@ -230,3 +230,26 @@ ignore:
   - vulnerability: CVE-2026-124851
     package: { name: libzstd }
     reason: "CentOS Stream 10 el10_N mismatch: 1.5.5-9.el10 is newest on mirror (grype wants 0:1.5.5-9.el10_3.1). Review 2026-12-22."
+
+  # Build 2026-12-11: NOT an el10_N mismatch but a real, not yet installable fix. RHSA-2026:111468
+  # (2026-12-09) fixes two OpenSSL QUIC DoS flaws in 3.5.10; Stream has 3.5.10-1.el10 in compose
+  # 20261214.0 but the mirrors still serve 3.5.9-2.el10 (verified 2026-12-14, x86_64 + aarch64).
+  # Pinned to the vulnerable build so the rules stop matching once the mirrors sync; delete them then.
+  - vulnerability: CVE-2026-107494
+    package: { name: openssl, version: "1:3.5.9-2.el10" }
+    reason: "CentOS Stream 10: OpenSSL QUIC DoS, fix 3.5.10-1.el10 built but not yet on mirrors (verified 2026-12-14). Review 2026-12-21."
+  - vulnerability: CVE-2026-107494
+    package: { name: openssl-libs, version: "1:3.5.9-2.el10" }
+    reason: "CentOS Stream 10: OpenSSL QUIC DoS, fix 3.5.10-1.el10 built but not yet on mirrors (verified 2026-12-14). Review 2026-12-21."
+  - vulnerability: CVE-2026-107494
+    package: { name: openssl-fips-provider, version: "1:3.5.9-2.el10" }
+    reason: "CentOS Stream 10: OpenSSL QUIC DoS, fix 3.5.10-1.el10 built but not yet on mirrors (verified 2026-12-14). Review 2026-12-21."
+  - vulnerability: CVE-2026-124709
+    package: { name: openssl, version: "1:3.5.9-2.el10" }
+    reason: "CentOS Stream 10: OpenSSL QUIC DoS, fix 3.5.10-1.el10 built but not yet on mirrors (verified 2026-12-14). Review 2026-12-21."
+  - vulnerability: CVE-2026-124709
+    package: { name: openssl-libs, version: "1:3.5.9-2.el10" }
+    reason: "CentOS Stream 10: OpenSSL QUIC DoS, fix 3.5.10-1.el10 built but not yet on mirrors (verified 2026-12-14). Review 2026-12-21."
+  - vulnerability: CVE-2026-124709
+    package: { name: openssl-fips-provider, version: "1:3.5.9-2.el10" }
+    reason: "CentOS Stream 10: OpenSSL QUIC DoS, fix 3.5.10-1.el10 built but not yet on mirrors (verified 2026-12-14). Review 2026-12-21."
