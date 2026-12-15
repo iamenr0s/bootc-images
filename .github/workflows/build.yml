@@ -57,6 +57,7 @@ jobs:
 
       # gate: no fixable High/Critical (grype + trivy), same policy as docker-hardened-images
       - name: Vulnerability scan
+        id: scan
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -64,6 +65,26 @@ jobs:
           sudo podman save --format oci-dir -o "${RUNNER_TEMP}/oci" "${LOCAL}"
           sudo chown -R "$(id -u)" "${RUNNER_TEMP}/oci"
           scripts/scan.sh "${RUNNER_TEMP}/oci"
+
+      # Input for autoheal.yml: the findings, and whether a newer package is installable
+      - name: Collect findings for autoheal
+        if: failure() && steps.scan.outcome == 'failure' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          grype "oci-dir:${RUNNER_TEMP}/oci" --config policies/grype.yaml --only-fixed -o json \
+            > "${RUNNER_TEMP}/grype.json" || [ $? -eq 2 ]   # 2: findings above the threshold
+          mkdir -p "${RUNNER_TEMP}/autoheal"
+          # shellcheck disable=SC2024  # root for podman; the report stays the runner's
+          sudo scripts/autoheal.py collect "${RUNNER_TEMP}/grype.json" "${LOCAL}" "${DISTRO}" "${VERSION}" "${ARCH}" \
+            > "${RUNNER_TEMP}/autoheal/${DISTRO}-${VERSION}-${ARCH}.json"
+
+      - name: Upload findings for autoheal
+        if: failure() && steps.scan.outcome == 'failure' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: autoheal-${{ matrix.image.distro }}-${{ matrix.image.version }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/autoheal/
+          if-no-files-found: ignore
+          overwrite: true   # a retried job uploads again
 
       # ponytail: boot test on amd64 only (arm64 runners have no KVM); add an
       # aarch64 TCG boot if arm64-only regressions show up.
@@ -129,4 +150,29 @@ jobs:
             podman manifest create "${repo}:${VERSION}" \
               "docker://${repo}:${VERSION}-amd64" "docker://${repo}:${VERSION}-arm64"
             podman manifest push --all "${repo}:${VERSION}" "docker://${repo}:${VERSION}"
+          done
+
+  # main only. Red: hand the run to autoheal.yml (which waits for it to finish).
+  # Green: close the issue autoheal opens when it can't fix a build itself.
+  autoheal:
+    needs: [build-result, manifest]
+    if: ${{ always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Dispatch autoheal
+        if: ${{ needs.build-result.result != 'success' || needs.manifest.result != 'success' }}
+        run: gh workflow run autoheal.yml --ref main -f run_id="${{ github.run_id }}"
+      - name: Close the build issue
+        if: ${{ needs.build-result.result == 'success' && needs.manifest.result == 'success' }}
+        run: |
+          for n in $(gh issue list --state open --label autoheal --json number,title \
+                       -q '.[] | select(.title == "Nightly build needs attention") | .number'); do
+            gh issue close "${n}" --comment "Fixed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} is green."
           done

@@ -111,7 +111,9 @@ later image versions won't overwrite it. `/var` is never touched by upgrades.
 The same approach as docker-hardened-images:
 
 1. **Gate before push:** every build (each arch) runs `scripts/scan.sh`, which is grype
-   plus trivy (vulnerabilities and secrets). CI fails on any **fixable** High/Critical.
+   plus trivy (OS packages and secrets). CI fails on any **fixable** High/Critical.
+   Language packages only exist inside RPM-owned binaries here, so trivy skips them and
+   grype reports them.
 2. **Continuous rescan:** `rescan.yml` scans the published images every 6 hours and
    opens a `security`-labeled issue on new findings.
 3. **Documented exceptions:** `policies/grype.yaml` ignores only false "fixable"
@@ -122,6 +124,25 @@ The same approach as docker-hardened-images:
      rebuild fixes them.
    - `vmlinuz` matched against NVD ranges: the kernel RPM is still gated through the
      distro's own advisories.
+   - Fixes not yet published by the distro, added by autoheal (below).
+
+### Autoheal
+
+A red build on `main` hands itself to [`autoheal.yml`](.github/workflows/autoheal.yml):
+
+- **Findings with no installable fix:** the build checks inside the image that the
+  package comes from an RPM and that the distro repos offer nothing newer. Those
+  findings become ignores pinned to the installed version, in a PR from
+  `bot/autoheal` that auto-merges once CI is green. A pinned rule stops matching
+  as soon as the package changes, and the build always installs the newest
+  packages. The findings are also added to the image's `CVEs found in ...` issue.
+- **Other failures** (build, boot test, registry): re-run once.
+- **Everything else** opens the `Nightly build needs attention` issue: a fix that
+  is installable but missing, a second failure, a bot PR stuck for 12 hours, or
+  autoheal itself failing (e.g. an expired token). The next green build closes it.
+
+Real, unfixed High/Critical vulnerabilities therefore publish without review, and
+are recorded in the PR and the issue. Turn it off with `gh workflow disable autoheal.yml`.
 
 Scanners are pinned release binaries, verified against their published checksums
 (`scripts/install-scanners.sh`, no `curl | sh`).
@@ -154,7 +175,10 @@ to Docker Hub and Quay.
    are private by default); the rescan and pull badges read them anonymously.
 4. Create the orphan **`badges`** branch that the badge workflows push to
    (an empty orphan branch pushed to `origin badges` is enough).
-5. Enable **private vulnerability reporting** and, in branch protection,
+5. For autoheal: a fine-grained token limited to this repository, with **Contents**
+   and **Pull requests** read/write, saved as `BOT_TOKEN` in the `release`
+   environment. PRs opened with the default Actions token would not trigger CI.
+6. Enable **private vulnerability reporting** and, in branch protection,
    **Require review from Code Owners**.
 
 ## Contributing

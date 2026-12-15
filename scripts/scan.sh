@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Scan an image with grype and trivy. Fails on fixable High/Critical.
+# trivy checks OS packages and secrets only: language packages here are compiled into
+# RPM-owned binaries, which only a distro rebuild fixes; grype still reports them.
 # Usage: scan.sh <oci-layout-dir | registry-ref>
 #   oci-layout-dir: from `podman save --format oci-dir -o <dir> <image>`
 #   (bootc images are built with rootful podman, which neither scanner can read directly)
@@ -24,7 +26,7 @@ grype "${GRYPE_SRC}" \
 echo "==> trivy"
 trivy image \
   --config "${ROOT}/policies/trivy.yaml" \
-  --ignorefile "${ROOT}/policies/trivyignore" \
+  --pkg-types os \
   --severity HIGH,CRITICAL \
   --ignore-unfixed \
   --exit-code 1 \

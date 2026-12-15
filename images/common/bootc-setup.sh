@@ -34,6 +34,9 @@ bootloader=(grub2-efi-aa64 efibootmgr shim)
 
 # Base image may ship a stale/corrupt metadata cache (seen: fedora 44 arm64 zchunk checksum error).
 dnf clean all
+# A fix can reach the distro repos before the hardened base is rebuilt. Autoheal only
+# ignores findings with no newer package, so the image must carry the newest ones.
+dnf -y upgrade --setopt=install_weak_deps=False
 dnf -y install --setopt=install_weak_deps=False \
   kernel dracut systemd systemd-pam dbus \
   bootc bootupd ostree nss-altfiles \

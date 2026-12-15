@@ -1,0 +1,176 @@
+name: autoheal
+# Repairs a failed main build of build.yml, which dispatches this with its run id:
+# - Scan findings with no installable fix (scripts/autoheal.py decides) become
+#   version-pinned ignores in a PR from bot/autoheal, auto-merged once CI is green.
+# - Other failures are re-run once.
+# - Anything else (blocked findings, a second failure, a stuck bot PR, autoheal
+#   itself failing) opens the "Nightly build needs attention" issue. build.yml
+#   closes it on the next green run.
+# Off switch: gh workflow disable autoheal.yml
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: build.yml run id on main
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autoheal
+  cancel-in-progress: false
+
+jobs:
+  heal:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # BOT_TOKEN lives here: PRs opened with github.token would not trigger CI
+    environment: release
+    permissions:
+      contents: read
+      actions: write   # re-run failed jobs
+      issues: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.run_id }}
+      ISSUE_TITLE: Nightly build needs attention
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Wait for the build to finish
+        id: run
+        run: |
+          [[ "${RUN_ID}" =~ ^[0-9]+$ ]] || { echo "run_id must be a number" >&2; exit 1; }
+          for _ in $(seq 60); do
+            gh api "repos/${GH_REPO}/actions/runs/${RUN_ID}" > run.json
+            [ "$(jq -r .status run.json)" = completed ] && break
+            sleep 20
+          done
+          # only heal build.yml runs of main in this repo, never a PR or a fork
+          jq -e --arg repo "${GH_REPO}" '.status == "completed" and .path == ".github/workflows/build.yml"
+            and .head_branch == "main" and .event != "pull_request"
+            and .head_repository.full_name == $repo' run.json >/dev/null \
+            || { echo "not a finished build.yml run of main" >&2; exit 1; }
+          {
+            echo "conclusion=$(jq -r .conclusion run.json)"
+            echo "attempt=$(jq -r .run_attempt run.json)"
+            echo "url=$(jq -r .html_url run.json)"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Check the bot token
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: |
+          [ -n "${BOT_TOKEN}" ] || { echo "BOT_TOKEN is not set in the release environment" >&2; exit 1; }
+          GH_TOKEN="${BOT_TOKEN}" gh api "repos/${GH_REPO}" -q .permissions.push | grep -qx true \
+            || { echo "BOT_TOKEN cannot push to ${GH_REPO} (expired?)" >&2; exit 1; }
+
+      - name: Triage
+        if: steps.run.outputs.conclusion == 'failure'
+        run: |
+          mkdir -p findings out
+          gh api --paginate "repos/${GH_REPO}/actions/runs/${RUN_ID}/jobs" -q '.jobs[]' | jq -s . > jobs.json
+          gh run download "${RUN_ID}" --pattern 'autoheal-*' --dir findings || echo "no findings uploaded"
+          scripts/autoheal.py apply policies/grype.yaml jobs.json findings out
+          ls out
+
+      - name: Re-run other failures once
+        if: steps.run.outputs.conclusion == 'failure' && steps.run.outputs.attempt == '1' && hashFiles('out/retry.md') != ''
+        run: gh run rerun "${RUN_ID}" --failed
+
+      - name: Open or update the PR
+        if: hashFiles('out/pr.md') != ''
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          BRANCH: bot/autoheal
+        run: |
+          {
+            echo "Opened by autoheal for ${{ steps.run.outputs.url }}."
+            echo
+            echo "No newer package is in the distro repos for these findings, so they are"
+            echo "ignored, pinned to the installed version. Each rule stops matching once"
+            echo "the package changes. Auto-merges when CI is green."
+            echo
+            cat out/pr.md
+          } > body.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # bot token for every git and gh call below: git reads it at push time
+          export GH_TOKEN="${BOT_TOKEN}"
+          gh auth setup-git
+          # same rules already waiting in the PR: don't restart its CI
+          if git fetch -q origin "${BRANCH}" 2>/dev/null && git diff --quiet FETCH_HEAD -- policies/grype.yaml \
+             && gh pr view "${BRANCH}" --json state -q .state | grep -qx OPEN; then
+            echo "PR already has these rules"; exit 0
+          fi
+          git switch -c "${BRANCH}"
+          git commit -qm "fix(scan): autoheal ignores for findings with no installable fix" -- policies/grype.yaml
+          git push -f origin "${BRANCH}"
+          if gh pr view "${BRANCH}" --json state -q .state | grep -qx OPEN; then
+            gh pr edit "${BRANCH}" --body-file body.md
+          else
+            gh pr create --base main --head "${BRANCH}" --label security \
+              --title "fix(scan): autoheal ignores for findings with no installable fix" --body-file body.md
+          fi
+          gh pr merge "${BRANCH}" --auto --merge
+
+      # Same issue and line format as rescan.yml, so neither reports a finding twice
+      - name: Record healed findings on the CVE issues
+        if: hashFiles('out/cves-*.md') != ''
+        run: |
+          for f in out/cves-*.md; do
+            name="$(basename "${f}" .md)"; name="${name#cves-}"
+            title="CVEs found in ${name%-*}-hardened-bootc:${name##*-}"
+            n="$(gh issue list --state open --label security --json number,title \
+                   -q ".[] | select(.title == \"${title}\") | .number" | head -1)"
+            body="$(printf 'Ignored by autoheal, no installable fix yet (%s):\n\n%s' \
+                      "${{ steps.run.outputs.url }}" "$(cat "${f}")")"
+            if [ -n "${n}" ]; then
+              gh issue comment "${n}" --body "${body}"
+            else
+              gh issue create --title "${title}" --label security --body "${body}"
+            fi
+          done
+
+      - name: Ask for help when not healed
+        if: steps.run.outputs.conclusion == 'failure'
+        run: |
+          {
+            # attempt 1 re-ran these; only report them if they fail again
+            if [ -f out/retry.md ] && [ "${{ steps.run.outputs.attempt }}" != 1 ]; then
+              printf 'Failed again after a re-run:\n\n'; cat out/retry.md; echo
+            fi
+            if [ -f out/blocked.md ]; then
+              printf 'Findings autoheal must not ignore:\n\n'; cat out/blocked.md; echo
+            fi
+            stuck="$(gh pr list --head bot/autoheal --state open --json createdAt,url \
+                       -q '.[] | select(.createdAt < (now - 43200 | todate)) | .url')"
+            if [ -n "${stuck}" ]; then
+              printf 'The autoheal PR has been open for over 12 hours: %s\n' "${stuck}"
+            fi
+          } > help.md
+          [ -s help.md ] || exit 0
+          printf '\nBuild: %s\n' "${{ steps.run.outputs.url }}" >> help.md
+          echo "help=true" >> "${GITHUB_ENV}"
+
+      - name: Open or update the issue
+        if: failure() || env.help == 'true'
+        env:
+          RUN_URL: ${{ steps.run.outputs.url }}
+        run: |
+          [ -s help.md ] || printf 'autoheal itself failed: %s/%s/actions/runs/%s\nIt was handling %s\n' \
+            "${GITHUB_SERVER_URL}" "${GH_REPO}" "${GITHUB_RUN_ID}" "${RUN_URL:-run ${RUN_ID}}" > help.md
+          gh label create autoheal --color ededed --description "Opened by autoheal.yml" 2>/dev/null || true
+          n="$(gh issue list --state open --label autoheal --json number,title \
+                 -q ".[] | select(.title == \"${ISSUE_TITLE}\") | .number" | head -1)"
+          if [ -n "${n}" ]; then
+            gh issue comment "${n}" --body-file help.md
+          else
+            gh issue create --title "${ISSUE_TITLE}" --label autoheal --body-file help.md
+          fi
