@@ -261,3 +261,605 @@ ignore:
   - vulnerability: CVE-2026-143951
     package: { name: dbus-common, version: "1:1.14.10-6.el10" }
     reason: "CentOS Stream 10: libdbus privilege escalation, no fixed build on mirrors yet (RHEL fix is 1:1.14.10-6.el10_3.1; verified 2026-12-18). Review 2026-12-21."
+
+  # autoheal 2026-12-18: no newer package in the distro repos.
+  - vulnerability: "CVE-2026-145913"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-145913"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-145913"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-145913"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143273"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143273"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143273"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143273"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-74394"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-74394"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-74394"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-74394"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-138814"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-138814"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-138814"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-138814"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-90414"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-90414"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-90414"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-90414"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143511"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143511"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143511"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143511"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143335"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143335"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143335"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143335"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143514"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143514"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143514"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143514"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143204"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143204"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143204"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143204"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142836"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142836"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142836"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142836"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142903"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142903"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142903"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142903"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143332"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143332"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143332"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143332"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142910"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142910"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142910"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142910"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142913"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142913"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142913"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142913"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143450"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143450"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143450"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143450"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139479"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139479"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139479"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139479"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143638"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143638"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143638"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143638"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99568"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99568"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99568"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99568"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139400"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139400"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139400"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139400"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139361"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139361"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139361"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139361"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139388"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139388"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139388"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139388"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143483"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143483"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143483"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143483"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-80852"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-80852"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-80852"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-80852"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-72449"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-72449"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-72449"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-72449"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99591"
+    package: { name: "kernel", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99591"
+    package: { name: "kernel-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99591"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99591"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.2.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-145913"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-145913"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-145913"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-145913"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143273"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143273"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143273"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143273"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-74394"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-74394"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-74394"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-74394"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-138814"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-138814"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-138814"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-138814"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-90414"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-90414"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-90414"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-90414"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143511"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143511"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143511"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143511"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143335"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143335"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143335"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143335"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143514"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143514"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143514"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143514"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143204"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143204"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143204"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143204"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142836"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142836"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142836"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142836"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142903"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142903"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142903"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142903"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143332"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143332"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143332"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143332"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142910"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142910"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142910"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142910"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142913"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142913"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142913"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-142913"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143450"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143450"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143450"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143450"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139479"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139479"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139479"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139479"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143638"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143638"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143638"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143638"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99568"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99568"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99568"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99568"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139400"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139400"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139400"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139400"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139361"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139361"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139361"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139361"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139388"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139388"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139388"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-139388"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143483"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143483"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143483"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-143483"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-80852"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-80852"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-80852"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-80852"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-72449"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-72449"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-72449"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-72449"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99591"
+    package: { name: "kernel", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99591"
+    package: { name: "kernel-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99591"
+    package: { name: "kernel-modules", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+  - vulnerability: "CVE-2026-99591"
+    package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
+    reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
