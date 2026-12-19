@@ -863,3 +863,11 @@ ignore:
   - vulnerability: "CVE-2026-99591"
     package: { name: "kernel-modules-core", version: "6.12.0-264.27.1.el10_3", type: "rpm" }
     reason: "No installable fix: kernel-modules-core is the newest in the distro repos (scanner wants 0:6.12.0-264.28.1.el10_3). Verified 2026-12-18 by autoheal."
+
+  # autoheal 2026-12-19: no newer package in the distro repos.
+  - vulnerability: "CVE-2026-150246"
+    package: { name: "shadow-utils", version: "2:4.15.0-13.el10.alma.1", type: "rpm" }
+    reason: "No installable fix: shadow-utils is the newest in the distro repos (scanner wants 2:4.15.0-13.el10_3.1). Verified 2026-12-19 by autoheal."
+  - vulnerability: "CVE-2026-150246"
+    package: { name: "shadow-utils-subid", version: "2:4.15.0-13.el10.alma.1", type: "rpm" }
+    reason: "No installable fix: shadow-utils-subid is the newest in the distro repos (scanner wants 2:4.15.0-13.el10_3.1). Verified 2026-12-19 by autoheal."
